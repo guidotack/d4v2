@@ -39,6 +39,15 @@ cd build
 cmake -GNinja .. -DBUILD_MODE=$opt 
 ninja
 
-# make a library of everything
+# make a library of everything.
+# flowCutter-only build: PaToH is non-free/binary-only (no arm64 macOS lib), so
+# ../3rdParty/patoh/libpatoh.a is replaced by a compiled stub (../patoh_stub.cpp)
+# that satisfies the link but aborts if the PaToH partitioner is ever selected.
+c++ -std=c++20 -O2 -I.. -c ../patoh_stub.cpp -o patoh_stub.o
 mv libd4.a libd4tmp.a
-ar cqT libd4.a libd4tmp.a ../3rdParty/flowCutter/libflowCutter.a ../3rdParty/patoh/libpatoh.a ../3rdParty/glucose-3.0/core/lib_glucose.a ../3rdParty/bipe/build/libbipe.a && echo -e 'create libd4.a\naddlib libd4.a\nsave\nend' | ar -M
+if [ "$(uname)" = "Darwin" ]; then
+    libtool -static -o libd4.a libd4tmp.a ../3rdParty/flowCutter/libflowCutter.a patoh_stub.o ../3rdParty/glucose-3.0/core/lib_glucose.a ../3rdParty/bipe/build/libbipe.a
+else
+    ar cqT libd4.a libd4tmp.a ../3rdParty/flowCutter/libflowCutter.a patoh_stub.o ../3rdParty/glucose-3.0/core/lib_glucose.a ../3rdParty/bipe/build/libbipe.a && printf 'create libd4.a\naddlib libd4.a\nsave\nend\n' | ar -M
+fi
+rm -f libd4tmp.a

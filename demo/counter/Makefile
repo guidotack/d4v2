@@ -8,7 +8,7 @@ OBJS := $(SRCS:%=$(BUILD_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
 CPPFLAGS ?= -MMD -MP
-LIBS := -Wl,-R../../build/ ../../build/libd4.a -lboost_program_options -lz -lgmpxx -lgmp 
+LIBS := ../../build/libd4.a -lboost_program_options -lz -lgmpxx -lgmp 
 INCLUDES := -I../../
 
 c: $(BUILD_DIR)/$(EXEC)

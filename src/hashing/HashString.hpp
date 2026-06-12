@@ -21,19 +21,31 @@
 #include <sys/types.h>
 
 #include <cstddef>
+#include <functional>
 #include <iostream>
+#include <string_view>
 #include <typeinfo>
 
 namespace d4 {
 class HashString {
+  // Portable byte hash. The original used libstdc++'s internal std::_Hash_bytes
+  // (MurmurHash2), which is absent under libc++ (macOS). std::hash<string_view>
+  // is an equally well-distributed byte hash; the exact value is irrelevant
+  // because it is only used for cache bucketing (entries are compared for
+  // equality), so counts are unaffected.
+  static inline unsigned hashBytes(const void *key, std::size_t len) {
+    return static_cast<unsigned>(std::hash<std::string_view>{}(
+        std::string_view(static_cast<const char *>(key), len)));
+  }  // hashBytes
+
  public:
   inline unsigned hash(char *key, unsigned len) {
-    return std::_Hash_bytes(key, len, 29111983);
+    return hashBytes(key, len);
   }  // hash
 
   inline unsigned hash(char *key, unsigned len, u_int64_t info) {
-    unsigned dataHash = std::_Hash_bytes(key, len, 29111983);
-    unsigned infoHash = std::_Hash_bytes(&info, sizeof(u_int64_t), 30011989);
+    unsigned dataHash = hashBytes(key, len);
+    unsigned infoHash = hashBytes(&info, sizeof(u_int64_t));
     return dataHash ^
            (infoHash + 0x9e3779b9 + (dataHash << 6) + (dataHash >> 2));
   }  // hash

@@ -55,7 +55,7 @@ void wmc(d4::ProblemManager *initProblem) {
 
   // preproc.
   d4::ConfigurationPeproc configPreproc;
-  configPreproc.inputType = d4::InputTypeManager::getInputType("cnf");
+  configPreproc.inputType = d4::ProblemInputTypeManager::getInputType("cnf");
   configPreproc.preprocMethod =
       d4::PreprocMethodManager::getPreprocMethod("sharp-equiv");
   configPreproc.nbIteration = 5;
@@ -151,7 +151,7 @@ void pmc(d4::ProblemManager *initProblem) {
 
   // preproc.
   d4::ConfigurationPeproc configPreproc;
-  configPreproc.inputType = d4::InputTypeManager::getInputType("cnf");
+  configPreproc.inputType = d4::ProblemInputTypeManager::getInputType("cnf");
   configPreproc.preprocMethod =
       d4::PreprocMethodManager::getPreprocMethod("basic");
   configPreproc.nbIteration = 5;
@@ -231,7 +231,7 @@ void mc(d4::ProblemManager *initProblem) {
 
   // preproc.
   d4::ConfigurationPeproc configPreproc;
-  configPreproc.inputType = d4::InputTypeManager::getInputType("cnf");
+  configPreproc.inputType = d4::ProblemInputTypeManager::getInputType("cnf");
   configPreproc.preprocMethod =
       d4::PreprocMethodManager::getPreprocMethod("sharp-equiv");
   configPreproc.nbIteration = 5;

@@ -8,11 +8,12 @@ OBJS := $(SRCS:%=$(BUILD_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
 CPPFLAGS ?= -MMD -MP
-LIBS := -Wl,-R../../build/ ../../build/libd4.a -lboost_program_options -lz -lgmpxx -lgmp 
+LIBS := ../../build/libd4.a -lboost_program_options -lz -lgmpxx -lgmp 
 INCLUDES := -I../../
 
 CFLAGS += -O3 -DNDEBUG
-LDFLAGS += -static
+# NOTE: `-static` removed — Apple ld64 cannot statically link libSystem/crt.
+# LDFLAGS += -static
 
 
 $(BUILD_DIR)/$(EXEC): $(OBJS) ../../build/libd4.a
